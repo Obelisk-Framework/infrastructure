@@ -44,6 +44,11 @@ set storage_local_path "storage"
 # can POST back to this server's own /storage/upload endpoint.
 set storage_http_port "30120"
 
+# Optional public HTTP(S) origin for upload clients outside this host or behind
+# a reverse proxy. Leave unset to use http://127.0.0.1:<storage_http_port>.
+# Storage.uploadUrl() appends /<resource>/storage/upload to this origin.
+# set storage_public_url "https://media.example.com"
+
 # Max photos+videos a character's Gallery can hold across all albums.
 set phone_gallery_max_items 200
 
