@@ -6,6 +6,7 @@ oblsk_connector/
 .claude/
 .remember/
 server.cfg
+.env
 *.swp
 .worktrees/
 .playwright-mcp/
