@@ -58,9 +58,15 @@ services:
       # resource" even after boot completed.
       - ./core:/fxserver/server/resources/core:ro
       - ./oblsk_connector:/fxserver/server/resources/oblsk_connector:ro
+      # StorageLocal writes inside the core resource. Keep this nested volume
+      # writable and persistent while the resource source stays read-only;
+      # StorageS3 does not use this path.
+      - core_storage:/fxserver/server/resources/core/storage
 
 volumes:
   mariadb_data:
     driver: local
   postgres_data:
+    driver: local
+  core_storage:
     driver: local
